@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ANALYTICS_DB
+    schema: RAW
+    description: Raw e-commerce source data loaded into Snowflake.
+    tables:
+      - name: raw_customers
+        description: Customer master records.
+      - name: raw_orders
+        description: Customer order transactions.
+      - name: raw_payments
+        description: Payment records associated with orders.

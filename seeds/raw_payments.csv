@@ -1,0 +1,7 @@
+payment_id,order_id,payment_method,payment_status,payment_amount,payment_date
+5001,1001,card,paid,120.50,2024-02-01
+5002,1002,paypal,paid,75.00,2024-02-03
+5003,1003,card,paid,210.25,2024-02-05
+5004,1004,card,refunded,49.99,2024-02-06
+5005,1005,bank_transfer,paid,315.00,2024-02-08
+5006,1006,card,pending,88.75,2024-02-10

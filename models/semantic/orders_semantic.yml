@@ -1,0 +1,61 @@
+semantic_models:
+  - name: orders
+    description: Semantic model for order revenue and customer ordering behavior.
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_status
+        type: categorical
+      - name: payment_state
+        type: categorical
+
+    measures:
+      - name: order_count
+        description: Count of orders.
+        agg: count_distinct
+        expr: order_id
+      - name: total_revenue
+        description: Total paid revenue.
+        agg: sum
+        expr: total_paid
+      - name: gross_order_amount
+        description: Total gross order value.
+        agg: sum
+        expr: order_amount
+
+metrics:
+  - name: order_count
+    description: Number of distinct orders.
+    type: simple
+    label: Order Count
+    type_params:
+      measure: order_count
+
+  - name: total_revenue
+    description: Total paid revenue from orders.
+    type: simple
+    label: Total Revenue
+    type_params:
+      measure: total_revenue
+
+  - name: average_order_value
+    description: Average paid revenue per order.
+    type: ratio
+    label: Average Order Value
+    type_params:
+      numerator: total_revenue
+      denominator: order_count

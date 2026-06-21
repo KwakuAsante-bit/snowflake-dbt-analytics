@@ -1,0 +1,6 @@
+customer_id,first_name,last_name,email,created_at
+1,Ama,Mensah,ama.mensah@example.com,2024-01-02
+2,Kofi,Boateng,kofi.boateng@example.com,2024-01-05
+3,Esi,Owusu,esi.owusu@example.com,2024-01-08
+4,Kojo,Asante,kojo.asante@example.com,2024-01-10
+5,Abena,Addo,abena.addo@example.com,2024-01-12

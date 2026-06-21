@@ -1,0 +1,7 @@
+order_id,customer_id,order_date,status,order_amount
+1001,1,2024-02-01,completed,120.50
+1002,2,2024-02-03,completed,75.00
+1003,1,2024-02-05,completed,210.25
+1004,3,2024-02-06,cancelled,49.99
+1005,4,2024-02-08,completed,315.00
+1006,5,2024-02-10,processing,88.75

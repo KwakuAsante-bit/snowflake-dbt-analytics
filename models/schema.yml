@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer source table.
+    columns:
+      - name: customer_id
+        description: Unique identifier for each customer.
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: Customer email address.
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned order source table.
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer associated with the order.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: order_status
+        description: Current order status.
+        tests:
+          - accepted_values:
+              values: ['completed', 'cancelled', 'processing']
+      - name: order_amount
+        description: Total order value in dollars.
+        tests:
+          - not_null
+
+  - name: stg_payments
+    description: Cleaned payment source table.
+    columns:
+      - name: payment_id
+        description: Unique identifier for each payment.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Order associated with the payment.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: payment_status
+        description: Current payment status.
+        tests:
+          - accepted_values:
+              values: ['paid', 'pending', 'refunded']
+      - name: payment_amount
+        description: Payment amount in dollars.
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: Fact table containing one row per order.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer associated with the order.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: payment_state
+        description: Business classification of order payment state.
+        tests:
+          - accepted_values:
+              values: ['paid', 'unpaid', 'partially_paid']
+
+  - name: dim_customers
+    description: Customer dimension with order and payment metrics.
+    columns:
+      - name: customer_id
+        description: Unique customer identifier.
+        tests:
+          - unique
+          - not_null
